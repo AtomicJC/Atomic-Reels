@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atomic Image — Video Ads for Divorce & Family Law Firms</title>
+  <meta name="description" content="Broadcast-quality, ready-to-run ad campaigns for law firms. Packages from $2,500. Analytics included. Book a consultation.">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    /* Tailwind config (colors, fonts) */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0C1A2A',
+            gold: '#C8A24A',
+            charcoal: '#2C3543'
+          },
+          fontFamily: {
+            serif: ['"Merriweather"', 'serif'],
+            sans: ['Inter', 'ui-sans-serif', 'system-ui']
+          },
+          boxShadow: {
+            card: '0 10px 25px -10px rgba(0,0,0,0.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* subtle animated underline for nav links */
+    .nav-underline {
+      position: relative;
+    }
+    .nav-underline::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: -6px;
+      width: 0; height: 2px;
+      background: #C8A24A;
+      transition: width .2s ease;
+    }
+    .nav-underline:hover::after { width: 100%; }
+  </style>
+
+  <!-- React + Babel -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body class="bg-white text-charcoal antialiased">
+
+<div id="root"></div>
+
+<script type="text/babel">
+  const IconCheck = (props) => (
+    <svg viewBox="0 0 24 24" fill="none" className={props.className || "w-5 h-5"}>
+      <path stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"
+            d="M5 13l4 4L19 7" />
+    </svg>
+  );
+
+  const Container = ({children, id, className=""}) => (
+    <section id={id} className={"px-6 md:px-8 max-w-6xl mx-auto " + className}>
+      {children}
+    </section>
+  );
+
+  const CTAButton = ({children, href="#contact", variant="primary"}) => {
+    const base = "inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold transition";
+    const primary = "bg-gold text-navy hover:brightness-110 shadow-card";
+    const ghost = "border border-gold text-gold hover:bg-gold/10";
+    return (
+      <a href={href} className={`${base} ${variant === "primary" ? primary : ghost}`}>
+        {children}
+      </a>
+    );
+  };
+
+  const Nav = () => (
+    <header className="sticky top-0 z-40 bg-white/80 backdrop-blur border-b border-black/5">
+      <Container className="flex items-center h-16 justify-between">
+        <a href="#top" className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-navy grid place-items-center">
+            <span className="text-gold font-bold">Ai</span>
+          </div>
+          <span className="font-semibold">Atomic Image</span>
+        </a>
+        <nav className="hidden md:flex items-center gap-8">
+          <a href="#packages" className="nav-underline">Packages</a>
+          <a href="#approach" className="nav-underline">Approach</a>
+          <a href="#results" className="nav-underline">Results</a>
+          <a href="#about" className="nav-underline">About</a>
+          <a href="#contact" className="nav-underline">Contact</a>
+          <CTAButton>Book Consultation</CTAButton>
+        </nav>
+        <a href="#contact" className="md:hidden">
+          <CTAButton>Book</CTAButton>
+        </a>
+      </Container>
+    </header>
+  );
+
+  const Hero = () => (
+    <div id="top" className="relative bg-navy text-white">
+      <div className="absolute inset-0 opacity-10 pointer-events-none"
+           style={{backgroundImage: 'radial-gradient(circle at 20% 10%, white, transparent 30%)'}} />
+      <Container className="py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 className="font-serif text-3xl md:text-5xl leading-tight">
+            Professional Video Ads for Divorce & Family Law Firms
+          </h1>
+          <p className="mt-4 text-white/90">
+            High-impact, ready-to-run campaigns that attract clients, build trust, and grow your firm.
+          </p>
+          <div className="mt-8 flex gap-4">
+            <CTAButton>Book Consultation</CTAButton>
+            <CTAButton href="#packages" variant="ghost">See Packages</CTAButton>
+          </div>
+          <p className="mt-6 text-white/70 text-sm">Trusted by firms across the NY Metro area.</p>
+        </div>
+        <div className="rounded-2xl overflow-hidden shadow-card ring-1 ring-white/10">
+          <!-- Replace this with your own muted loop clip or hero image -->
+          <video className="w-full h-full object-cover" autoplay muted loop playsInline poster="">
+            <source src="https://cdn.coverr.co/videos/coverr-working-late-6626/1080p.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </Container>
+    </div>
+  );
+
+  const Bullet = ({children}) => (
+    <li className="flex items-start gap-3">
+      <span className="mt-0.5 text-gold"><IconCheck /></span>
+      <span>{children}</span>
+    </li>
+  );
+
+  const PackageCard = ({title, price, bullets, ctaLabel="Book Consultation"}) => (
+    <div className="bg-white rounded-2xl p-6 md:p-8 shadow-card ring-1 ring-black/5">
+      <h3 className="font-serif text-2xl">{title}</h3>
+      <p className="mt-2 text-navy font-semibold">{price}</p>
+      <ul className="mt-4 space-y-3">
+        {bullets.map((b, i) => <Bullet key={i}>{b}</Bullet>)}
+      </ul>
+      <div className="mt-6">
+        <CTAButton href="#contact">{ctaLabel}</CTAButton>
+      </div>
+    </div>
+  );
+
+  const Packages = () => (
+    <Container id="packages" className="py-20">
+      <h2 className="font-serif text-3xl md:text-4xl text-navy text-center">Packages</h2>
+      <p className="text-center mt-3 text-charcoal/80">
+        Start lean, then scale what works. Every package includes analytics.
+      </p>
+      <div className="mt-10 grid md:grid-cols-3 gap-6">
+        <PackageCard
+          title="Tester Ad"
+          price="$2,500 (one-time)"
+          bullets={[
+            "One professionally produced ad (15–60 seconds)",
+            "Choose Emotional, Educational, or Testimonial style",
+            "Customized script, visuals, and branding",
+            "Basic performance report (views, engagement, CTR)",
+            "Establishes your presence and a performance baseline"
+          ]}
+        />
+        <PackageCard
+          title="Starter Pack"
+          price="$5,000 (flat)"
+          bullets={[
+            "3 coordinated ads that work across platforms",
+            "Scriptwriting, editing, and 2 rounds of revisions",
+            "Performance dashboard + lead tracking (unique phone/URL)",
+            "Builds visibility while identifying early lead drivers"
+          ]}
+        />
+        <PackageCard
+          title="Long-Term Campaigns"
+          price="3 mo $6.5k/mo · 6 mo $5.5k/mo · 12 mo $4.5k/mo"
+          bullets={[
+            "Revenue lift reviews and lead attribution",
+            "Cost-per-lead and cost-per-client reporting",
+            "Data-driven iteration: scale winners, replace underperformers",
+            "Best for consistent visibility, predictable client flow, and ROI clarity"
+          ]}
+        />
+      </div>
+    </Container>
+  );
+
+  const Approach = () => (
+    <div id="approach" className="bg-slate-50/70">
+      <Container className="py-16 md:py-20">
+        <h2 className="font-serif text-3xl md:text-4xl text-navy text-center">Ad Spend & Distribution</h2>
+        <p className="text-center mt-3 text-charcoal/80">Scale responsibly — from organic to ROI-positive.</p>
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h3 className="font-semibold text-navy">Start Organic</h3>
+            <p className="mt-2 text-sm text-charcoal/80">Post to your site and social to build awareness and set benchmarks.</p>
+          </div>
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h3 className="font-semibold text-navy">Test Small Spends</h3>
+            <p className="mt-2 text-sm text-charcoal/80">Run controlled budgets on Facebook, Instagram, and YouTube to find winners.</p>
+          </div>
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h3 className="font-semibold text-navy">Scale What Works</h3>
+            <p className="mt-2 text-sm text-charcoal/80">Increase only in proven placements. Optimization grows with results.</p>
+          </div>
+        </div>
+
+        <p className="mt-8 text-center text-sm text-charcoal/70">
+          Ad testing & optimization are included in every package. We begin lean and scale as performance becomes clear.
+        </p>
+      </Container>
+    </div>
+  );
+
+  const Results = () => (
+    <div id="results" className="bg-white">
+      <Container className="py-16 md:py-20">
+        <h2 className="font-serif text-3xl md:text-4xl text-navy text-center">Understanding ROI Stages</h2>
+        <p className="text-center mt-3 text-charcoal/80">Short packages build the foundation; long-term campaigns bring ROI clarity.</p>
+        <div className="mt-10 grid md:grid-cols-3 gap-6">
+          {[
+            {title: "Awareness", desc: "Get seen in your market. Familiarity starts here."},
+            {title: "Engagement", desc: "See what resonates (views, CTR, inquiries)."},
+            {title: "ROI Clarity", desc: "Sustained campaigns reveal cost-per-lead and cost-per-client."}
+          ].map((c, i) => (
+            <div key={i} className="bg-slate-50 rounded-2xl p-6 ring-1 ring-black/5">
+              <h3 className="font-semibold text-navy">{c.title}</h3>
+              <p className="mt-2 text-sm text-charcoal/80">{c.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 grid md:grid-cols-3 gap-6">
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h4 className="font-semibold text-navy">Professional Quality</h4>
+            <p className="mt-2 text-sm text-charcoal/80">Broadcast-level ads, not filler content.</p>
+          </div>
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h4 className="font-semibold text-navy">Impact Over Volume</h4>
+            <p className="mt-2 text-sm text-charcoal/80">Every ad is designed to convert.</p>
+          </div>
+          <div className="bg-white rounded-2xl p-6 ring-1 ring-black/5 shadow-card">
+            <h4 className="font-semibold text-navy">Measurable Results</h4>
+            <p className="mt-2 text-sm text-charcoal/80">From awareness to ROI clarity, with transparent reporting.</p>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+
+  const About = () => (
+    <div id="about" className="bg-slate-50/70">
+      <Container className="py-16 md:py-20 grid md:grid-cols-3 gap-10 items-center">
+        <div className="md:col-span-1">
+          <div className="aspect-square bg-navy/90 rounded-2xl shadow-card ring-1 ring-black/10 grid place-items-center text-gold text-4xl font-serif">
+            JC
+          </div>
+        </div>
+        <div className="md:col-span-2">
+          <h2 className="font-serif text-3xl md:text-4xl text-navy">About Atomic Image</h2>
+          <p className="mt-4 text-charcoal/80">
+            Led by John Cirabisi, Atomic Image brings decades of broadcast TV & film production
+            to law-firm marketing. We craft high-impact, ready-to-run video ads that help
+            divorce & family law firms build trust and attract the right clients.
+          </p>
+          <div className="mt-6">
+            <a href="#contact" className="text-gold font-semibold">Let’s talk →</a>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+
+  const Contact = () => (
+    <div id="contact" className="bg-white">
+      <Container className="py-16 md:py-20">
+        <div className="bg-white rounded-2xl p-6 md:p-10 shadow-card ring-1 ring-black/5">
+          <h2 className="font-serif text-3xl md:text-4xl text-navy">Book a Consultation</h2>
+          <p className="mt-2 text-charcoal/80">No pressure. Tell us about your firm, and we’ll recommend a smart starting point.</p>
+
+          <!-- Replace the action URL with your Formspree endpoint or backend -->
+          <form className="mt-8 grid md:grid-cols-2 gap-6" action="https://formspree.io/f/your-form-id" method="POST">
+            <div>
+              <label className="block text-sm font-medium mb-2">Name</label>
+              <input name="name" required className="w-full rounded-lg border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Firm</label>
+              <input name="firm" className="w-full rounded-lg border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Email</label>
+              <input type="email" name="email" required className="w-full rounded-lg border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div>
+              <label className="block text-sm font-medium mb-2">Phone</label>
+              <input name="phone" className="w-full rounded-lg border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-sm font-medium mb-2">Notes</label>
+              <textarea name="notes" rows="4" className="w-full rounded-lg border border-black/10 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+            </div>
+            <div className="md:col-span-2">
+              <button className="w-full md:w-auto bg-gold text-navy font-semibold px-6 py-3 rounded-xl hover:brightness-110 transition">
+                Send
+              </button>
+            </div>
+          </form>
+
+          <div className="mt-8 text-sm text-charcoal/70">
+            Prefer email? <a href="mailto:hello@atomicimage.com" className="text-gold font-semibold">hello@atomicimage.com</a>
+          </div>
+        </div>
+      </Container>
+    </div>
+  );
+
+  const Footer = () => (
+    <footer className="bg-navy text-white">
+      <Container className="py-10 grid md:grid-cols-3 gap-6 items-center">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-white/10 grid place-items-center"><span className="text-gold font-bold">Ai</span></div>
+          <span className="font-semibold">Atomic Image</span>
+        </div>
+        <nav className="flex gap-6 text-sm justify-center">
+          <a href="#packages" className="hover:text-gold">Packages</a>
+          <a href="#approach" className="hover:text-gold">Approach</a>
+          <a href="#results" className="hover:text-gold">Results</a>
+          <a href="#about" className="hover:text-gold">About</a>
+          <a href="#contact" className="hover:text-gold">Contact</a>
+        </nav>
+        <div className="text-right text-sm text-white/70">
+          © <span id="year"></span> Atomic Image. All rights reserved.
+        </div>
+      </Container>
+    </footer>
+  );
+
+  const App = () => {
+    React.useEffect(() => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+    }, []);
+    return (
+      <>
+        <Nav />
+        <Hero />
+        <Packages />
+        <Approach />
+        <Results />
+        <About />
+        <Contact />
+        <Footer />
+      </>
+    );
+  };
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
